@@ -26,7 +26,7 @@ export function conjugationPattern(c:Conjugation):ConjugationPattern{
   if(/ /u.test(ich.trim()))return "separable";
   if(!du.startsWith(stem))return "vowel";
   if(/[td]$/u.test(stem)&&du.endsWith("est"))return "extra-e";
-  if(/[sßzx]$/u.test(stem)&&!du.endsWith("st"))return "t-only";
+  if(/[sßzx]$/u.test(stem)&&du===`${stem}t`)return "t-only";
   return "regular";
 }
 /** Split a form into the part kept from the infinitive and the changing part. */
