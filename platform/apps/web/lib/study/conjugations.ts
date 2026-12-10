@@ -37,15 +37,24 @@ export function conjugationPattern(c:Conjugation):ConjugationPattern{
   const stem=conjugationStem(c.verb);
   const [ich="",du=""]=c.forms;
   if(IRREGULAR.has(key))return "irregular";
-  if(/ /u.test(ich.trim()))return "separable";
+  if(!/^sich /u.test(c.verb)&&/ /u.test(ich.trim()))return "separable";
   if(!du.startsWith(stem))return "vowel";
   if(/[td]$/u.test(stem)&&du.endsWith("est"))return "extra-e";
   if(/[sßzx]$/u.test(stem)&&du===`${stem}t`)return "t-only";
   return "regular";
 }
+/** The detached prefix of a separable verb ("an" for anrufen), from its ich form. */
+export function separablePrefix(c:Conjugation):string{
+  if(/^sich /u.test(c.verb))return "";
+  const parts=(c.forms[0]??"").trim().split(" ");
+  return parts.length>1?parts[parts.length-1]!:"";
+}
+export const separablePrefixMeanings:Record<string,string>={an:"towards, starting: anrufen = call (someone)",auf:"up, open: aufräumen = tidy up",ab:"away, off: abfahren = depart",ein:"into: einsteigen = get in",aus:"out: aussteigen = get out",um:"change, around: umsteigen = change trains",vor:"in front, before: vorlesen = read aloud",nach:"after, copy: nachsprechen = repeat after",zurück:"back: zurückfahren = drive back",weiter:"onward: weiterfahren = drive on",zu:"to, closed: zuordnen = match to",fern:"far: fernsehen = watch TV",zusammen:"together: zusammenleben = live together"};
+export const inseparableVerbs=new Set(["bekommen","besuchen","bestellen","bedeuten","beginnen","verstehen","vergleichen","verbinden","versuchen","vermuten","erzählen","ergänzen"]);
 /** Split a form into the part kept from the infinitive and the changing part. */
-export function splitForm(verb:string,form:string):[string,string]{
-  const stem=conjugationStem(verb);
+export function splitForm(verb:string,form:string,prefix=""):[string,string]{
+  const stem=conjugationStem(prefix?conjugationKey(verb).slice(prefix.length):verb);
+  if(prefix){const head=form.split(" ")[0]??"";return stem&&head.startsWith(stem)?[stem,head.slice(stem.length)]:["",head];}
   const [head="",...rest]=form.split(" ");
   const tail=rest.length?` ${rest.join(" ")}`:"";
   if(stem&&head.startsWith(stem))return [stem,head.slice(stem.length)+tail];
