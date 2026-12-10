@@ -2348,3 +2348,22 @@
     padding-inline: 0;
   }
 }
+
+/* Conjugation cheat-sheet view */
+.conjugation-sheet{color:var(--subject-ink,#203536)}
+.conjugation-lead{margin:4px 0 16px;font-size:.9rem}
+.conjugation-band{margin:0 0 22px}
+.conjugation-band h3{margin:0 0 4px;font-size:1.15rem}
+.conjugation-band h3 small{font-weight:400;font-size:.78rem;margin-left:6px;opacity:.75}
+.conjugation-rule{margin:0 0 10px;font-size:.85rem;opacity:.85}
+.conjugation-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.conjugation-card{border:1px solid #d9dfd7;border-radius:10px;padding:8px 10px;background:var(--subject-paper,#fffdf8);break-inside:avoid}
+.conjugation-card header{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin-bottom:4px}
+.conjugation-card header strong{font-size:1.02rem}
+.conjugation-card header span{font-size:.8rem;opacity:.8}
+.conjugation-card header small{margin-left:auto;font-size:.7rem;opacity:.65}
+.conjugation-card table{width:100%;border-collapse:collapse;font-size:.88rem}
+.conjugation-card th{text-align:left;font-weight:400;opacity:.7;padding:1px 8px 1px 0;white-space:nowrap;width:1%}
+.conjugation-card td{padding:1px 0;white-space:nowrap;hyphens:none}
+.conjugation-card td b{color:#b4472e}
+@media (max-width:480px){.conjugation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.conjugation-card th{padding-right:4px}}
