@@ -96,7 +96,7 @@ td.c{font-weight:700;font-size:16px}
 .foot{font-size:13px;color:var(--mute);margin-top:22px}
 @media(max-width:700px){.bar{position:static}.hero{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr)}.pair .vs{display:none}th,td{padding:6px 5px}}
 </style>
-</head><body><p class="band" style="padding-block:10px 0;margin:0"><a href="../" style="color:inherit">← All cheat sheets</a></p><header class="band" style="padding-bottom:6px"><div class="wrap">
+</head><body><header class="band" style="padding-bottom:6px"><div class="wrap">
 <h1>A1 pattern sheets</h1>
 <p class="lead">Ten sheets in one system: every card has a figure, tags, its lesson and course-book page, audio and links to related sheets. Tap a tag to filter, a link to jump.</p>
 <nav class="tabs" role="tablist" aria-label="Sheets" id="tabs"></nav>
@@ -231,7 +231,7 @@ function informal(t){let [h,m]=t.split(":").map(Number);const H=x=>NUMW[((x%12)+
 /* ---------- coverage ---------- */
 function coverage(){const tabs=ORDER.filter(t=>t!=="cov");let h='<h2>Coverage report</h2><p class="intro">How many cards each sheet has for each lesson. Red zeros are gaps to fill.</p><div class="tbl cov"><table><thead><tr><th>Lesson</th>'+tabs.map(t=>'<th>'+esc(NAMES[t].split(" ")[0])+'</th>').join("")+'<th>Total</th></tr></thead><tbody>';
  for(const l of D.lessons){let tot=0;h+='<tr><td>L'+l.lesson+' · '+esc(l.title)+' <small>KB '+l.kbStartPage+'</small></td>'+tabs.map(t=>{const n=((D.tabs[t]||{}).items||[]).filter(i=>+i.lesson===l.lesson).length;tot+=n;return '<td class="'+(n?"":"z")+'">'+n+'</td>'}).join("")+'<td><b>'+tot+'</b></td></tr>'}
- return h+'</tbody></table></div><p class="intro" style="margin-top:12px">Verbs live on their own sheet: <a href="'+esc(D.verbsUrl)+'">verb master sheet</a>.</p>'}
+ return h+'</tbody></table></div><p class="intro" style="margin-top:12px">Verbs live on their own sheet: <a target="_top" href="'+esc(D.verbsUrl)+'">verb master sheet</a>.</p>'}
 /* ---------- render ---------- */
 function groupsOf(tab,items){const X=D.tabs[tab];if(S.gb==="lesson"){const ls=[...new Set(items.map(i=>+i.lesson))].sort((a,b)=>a-b);return ls.map(n=>{const L=D.lessons.find(x=>x.lesson===n)||{};return {label:"Lesson "+n+(L.title?" · "+L.title:""),rule:L.topic?L.topic+" · KB "+L.kbStartPage+"–"+L.kbEndPage:"",items:items.filter(i=>+i.lesson===n)}})}
  if(S.gb==="none")return [{label:"",rule:"",items}];
@@ -246,7 +246,7 @@ function render(){count=0;const out=document.getElementById("out");out.className
  h+=groupsOf(S.tab,items).filter(g=>g.items.length).map(g=>(g.label?'<h3>'+esc(g.label)+' <small>'+g.items.length+'</small></h3>':"")+(g.rule?'<p class="rule">'+esc(g.rule)+'</p>':"")+'<div class="grid">'+g.items.map((it,i)=>'<article class="card" data-id="'+esc(it.id)+'">'+(S.tab==="conv"||S.tab==="write"?'<b style="font-size:18px">'+esc(S.tab==="conv"?it.de:it.en.split(".")[0])+'</b>'+(S.tab==="conv"?'<small>'+esc(it.en)+'</small>':""):'<div class="head">'+fig(it)+'<div>'+(S.tab==="pat"?'<b>'+esc(it.title||it.group)+'</b>':S.tab==="prep"&&it.prep?'<b lang="de" style="font-size:20px">'+esc(it.prep)+' <small>'+esc(it.case||"")+'</small></b>':S.tab==="err"?'<b>'+esc((X.groups.find(g=>g.id===it.group)||{}).label||"")+'</b>':'<b lang="de" style="font-size:18px">'+esc(keyTerm(it))+'</b>'+(S.gb!=="group"?'<small>'+esc((X.groups.find(g=>g.id===it.group)||{}).label||"")+'</small>':""))+'</div></div>')+BODY[S.tab](it,i)+(it.note&&S.tab!=="err"?'<div class="note">'+esc(it.note)+'</div>':"")+chips(it)+(S.tab!=="err"?quizBtns(it):"")+'</article>').join("")+'</div>').join("");
  if((X.rules||[]).length)h+='<h3>Rules</h3><div class="grid">'+X.rules.map(r=>'<article class="card"><b>'+esc(r.title)+'</b><span>'+esc(r.text)+'</span>'+(r.de?line(r.de,"",null,false):"")+'</article>').join("")+'</div>';
  out.innerHTML=h||"<p>No cards match.</p>";document.getElementById("n").textContent=count+" cards"}
-function tabs(){document.getElementById("tabs").innerHTML=ORDER.map((k,i)=>'<button type="button" role="tab" aria-selected="'+(S.tab===k)+'" data-tab="'+k+'"><b>'+(k==="cov"?"✓":i+1)+'</b>'+esc(NAMES[k])+'</button>').join("")+'<button type="button" onclick="location.href=\''+esc(D.verbsUrl)+'\'"><b>↗</b>Verbs</button>'}
+function tabs(){document.getElementById("tabs").innerHTML=ORDER.map((k,i)=>'<button type="button" role="tab" aria-selected="'+(S.tab===k)+'" data-tab="'+k+'"><b>'+(k==="cov"?"✓":i+1)+'</b>'+esc(NAMES[k])+'</button>').join("")+'<button type="button" onclick="window.top.location.href=\''+esc(D.verbsUrl)+'\'"><b>↗</b>Verbs</button>'}
 function go(t){S.tab=t;S.tag="";try{history.replaceState(null,"","#"+t)}catch(e){}tabs();render();window.scrollTo({top:0})}
 const ls=document.getElementById("ls");D.lessons.forEach(l=>ls.insertAdjacentHTML("beforeend",'<option value="'+l.lesson+'">L'+l.lesson+' · '+esc(l.title)+'</option>'));
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
@@ -258,7 +258,7 @@ const out=document.getElementById("out");
 out.addEventListener("click",e=>{const t=e.target;const s=t.closest(".say");if(s){stopAll();playOne(s.dataset.t,s);return}
  const pa=t.closest("[data-playall]");if(pa){const card=pa.closest(".card");playSeq([...card.querySelectorAll(".line .say")].map(b=>({t:b.dataset.t,b})));return}
  const tg=t.closest("[data-tag]");if(tg){S.tag=tg.dataset.tag;render();return}
- const g=t.closest("[data-go]");if(g){g.dataset.go==="verbs"?location.href=D.verbsUrl:go(g.dataset.go);return}
+ const g=t.closest("[data-go]");if(g){g.dataset.go==="verbs"?window.top.location.href=D.verbsUrl:go(g.dataset.go);return}
  const q=t.closest("[data-q]");if(q){S.score[q.dataset.q]++;q.closest(".card").querySelectorAll(".ans").forEach(a=>a.classList.add("show"));q.parentElement.innerHTML='<span class="qbtn '+(q.dataset.q==="ok"?"ok":"no")+'">'+(q.dataset.q==="ok"?"✓ knew it":"✗ review again")+'</span>';const sc=document.getElementById("score");if(sc)sc.textContent=S.score.ok+" ✓ · "+S.score.no+" ✗";return}
  const pk=t.closest("[data-pick]");if(pk){const right=pk.dataset.pick==="1";S.score[right?"ok":"no"]++;pk.parentElement.querySelectorAll("[data-pick]").forEach(b=>b.classList.add(b.dataset.pick==="1"?"ok":"no"));const sc=document.getElementById("score");if(sc)sc.textContent=S.score.ok+" ✓ · "+S.score.no+" ✗";return}
  const a=t.closest(".ans");if(a)a.classList.toggle("show")});

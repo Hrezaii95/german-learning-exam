@@ -624,7 +624,7 @@ describe("shared sheet frame and directory",()=>{
     const subjects=studyConcepts.map(subject=>({...subject,count:4,families:3}));
     render(createElement(SubjectDirectory,{subjects,workshops:true}));
     expect(document.querySelectorAll("[data-catalogue-tile]")).toHaveLength(2);
-    expect(document.querySelector('[data-catalogue-tile="a1-patterns"]')?.getAttribute("href")).toMatch(/\/cheat-sheets\/a1-patterns\/$/);
+    expect(document.querySelector('[data-catalogue-tile="a1-patterns"]')?.getAttribute("href")).toBe("/cheat-sheets/a1-patterns");
     expect(document.querySelectorAll("[data-subject-tile]")).toHaveLength(21);
     expect(document.querySelectorAll("[data-workshop-tile]")).toHaveLength(15);
     expect(document.querySelector("#subjects")).toBeTruthy();
