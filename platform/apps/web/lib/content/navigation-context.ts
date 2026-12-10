@@ -60,7 +60,7 @@ export type NavigationContext = {
   resultId?: string;
   page?: number;
   onlySaved?: boolean;
-  sheetView?: "illustrated" | "plurals";
+  sheetView?: "illustrated" | "plurals" | "conjugation";
   sheetGender?: boolean;
   sheetSubjects?: boolean;
   sheetLessons?: boolean;
@@ -280,7 +280,7 @@ function normalizeContext(raw: unknown): NavigationContext | null {
       const limit=Number(obj.professionLimit);
       if(Number.isInteger(limit)&&limit>=6&&limit<=48)ctx.professionLimit=limit;
     }
-    if((obj.sheetView==="plurals"||obj.sheetView==="illustrated")&&sheetGroupingPath)ctx.sheetView=obj.sheetView;
+    if((obj.sheetView==="plurals"||obj.sheetView==="illustrated"||obj.sheetView==="conjugation")&&sheetGroupingPath)ctx.sheetView=obj.sheetView;
     if(typeof obj.sheetGender==="boolean"&&sheetGroupingPath)ctx.sheetGender=obj.sheetGender;
     if(typeof obj.sheetSubjects==="boolean"&&sheetGroupingPath)ctx.sheetSubjects=obj.sheetSubjects;
     if(typeof obj.sheetLessons==="boolean"&&sheetGroupingPath)ctx.sheetLessons=obj.sheetLessons;

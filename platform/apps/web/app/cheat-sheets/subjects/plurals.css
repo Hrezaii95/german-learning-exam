@@ -2348,3 +2348,86 @@
     padding-inline: 0;
   }
 }
+
+/* Conjugation cheat-sheet view */
+.conjugation-sheet{color:var(--subject-ink,#203536)}
+.conjugation-lead{margin:4px 0 16px;font-size:.9rem}
+.conjugation-band{margin:0 0 22px}
+.conjugation-band h3{margin:0 0 4px;font-size:1.15rem}
+.conjugation-band h3 small{font-weight:400;font-size:.78rem;margin-left:6px;opacity:.75}
+.conjugation-rule{margin:0 0 10px;font-size:.85rem;opacity:.85}
+.conjugation-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.conjugation-card{border:1px solid #d9dfd7;border-radius:10px;padding:8px 10px;background:var(--subject-paper,#fffdf8);break-inside:avoid}
+.conjugation-card header{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin-bottom:4px}
+.conjugation-card header strong{font-size:1.02rem}
+.conjugation-card header span{font-size:.8rem;opacity:.8}
+.conjugation-card header small{margin-left:auto;font-size:.7rem;opacity:.65}
+.conjugation-card table{width:100%;border-collapse:collapse;font-size:.88rem}
+.conjugation-card th{text-align:left;font-weight:400;opacity:.7;padding:1px 8px 1px 0;white-space:nowrap;width:1%}
+.conjugation-card td{padding:1px 0;white-space:nowrap;hyphens:none}
+.conjugation-card td b{color:#b4472e}
+@media (max-width:480px){.conjugation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.conjugation-card th{padding-right:4px}}
+.conjugation-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.conjugation-toolbar [role=group]{display:inline-flex;border:1px solid #c9d2c8;border-radius:999px;overflow:hidden}
+.conjugation-toolbar button{font:inherit;font-size:.85rem;padding:7px 12px;border:0;background:transparent;color:inherit;cursor:pointer}
+.conjugation-toolbar [role=group] button[aria-pressed=true]{background:#2f5d4e;color:#fff}
+.conjugation-reveal-all{border:1px solid #c9d2c8!important;border-radius:999px}
+.conjugation-list{list-style:none;margin:0;padding:0;border-top:1px solid #d9dfd7}
+.conjugation-list li{padding:8px 2px;border-bottom:1px solid #d9dfd7}
+.conjugation-list-head{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.conjugation-list-head span{font-size:.82rem;opacity:.8}
+.conjugation-list-head small{margin-left:auto;font-size:.7rem;opacity:.65}
+.conjugation-list-forms{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 0;font-size:.9rem}
+.conjugation-list-forms span{white-space:nowrap}
+.conjugation-list-forms i{font-style:normal;opacity:.6;font-size:.8rem}
+.conjugation-card-quiz{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.conjugation-card-quiz[aria-pressed=false]{background:#f4f1e8}
+.conjugation-blank{display:inline-block;min-width:4.5em;border-bottom:2px dotted #9aa59c;color:#9aa59c;text-align:center}
+.conjugation-list-forms b,.conjugation-card td b{color:#b4472e}
+.conjugation-card header{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center}
+.conjugation-title{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.conjugation-title small{margin-left:auto;font-size:.7rem;opacity:.65}
+.conjugation-visual{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:color-mix(in srgb,var(--brand,#28634f) 9%,transparent);color:var(--brand,#28634f)}
+.conjugation-visual>*{width:100%;height:100%}
+.conjugation-visual svg,.conjugation-visual img{width:100%;height:100%;max-width:56px;max-height:56px}
+.conjugation-list-head .conjugation-visual{width:40px;height:40px;border-radius:9px}
+.conjugation-list-head .conjugation-visual svg,.conjugation-list-head .conjugation-visual img{max-width:40px;max-height:40px}
+.conjugation-list-head{align-items:center}
+.conjugation-title strong{hyphens:none;overflow-wrap:normal;word-break:keep-all}
+@media (max-width:480px){.conjugation-card header{grid-template-columns:42px minmax(0,1fr);gap:8px}.conjugation-card .conjugation-visual{width:42px;height:42px;border-radius:9px}.conjugation-card .conjugation-visual svg,.conjugation-card .conjugation-visual img{max-width:42px;max-height:42px}.conjugation-title strong{font-size:.95rem}}
+/* Conjugation view v3: tags, audio, Perfekt and examples */
+.conjugation-card header{grid-template-columns:48px minmax(0,1fr) auto}
+.conjugation-card .conjugation-visual{width:48px;height:48px}
+.conjugation-card .conjugation-visual svg,.conjugation-card .conjugation-visual img{max-width:48px;max-height:48px}
+.conjugation-list-head header{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%}
+.conjugation-list-head{display:block}
+.conjugation-title{display:grid;gap:0}
+.conjugation-title span{font-size:.82rem;opacity:.8}
+.conjugation-tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.conjugation-tag{display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:7px;padding:0 6px;font-size:.72rem;font-weight:650;white-space:nowrap;line-height:1.6}
+.conjugation-pattern-regular{color:#16796f}.conjugation-pattern-extra-e,.conjugation-pattern-t-only{color:#a8690a}.conjugation-pattern-vowel{color:#8760af}.conjugation-pattern-separable{color:#28634f}.conjugation-pattern-irregular{color:#c23b6e}
+.conjugation-case-akk{color:#245fa7}.conjugation-case-dat{color:#b82e4c}.conjugation-case-both{color:#8c4daa}.conjugation-case-refl{color:#28634f}.conjugation-case-nom,.conjugation-case-none{color:#596660}
+.conjugation-extras{color:var(--subject-ink,#203536)}
+.conjugation-aux-haben{color:#16796f}.conjugation-aux-sein{color:#c23b6e}.conjugation-lesson{color:#596660;border-color:#d2c9ba}
+.conjugation-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;font-size:.9rem}
+.conjugation-form{display:flex;align-items:center;gap:4px;min-width:0}
+.conjugation-form>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conjugation-form i{font-style:normal;opacity:.6;font-size:.78rem}
+.conjugation-form b,.conjugation-list-forms b{color:#b4472e}
+.conjugation-line{display:flex;gap:6px;align-items:center;border-top:1px dashed #d9dfd7;padding-top:6px;margin-top:6px;font-size:.88rem}
+.conjugation-line>div{display:grid;min-width:0}
+.conjugation-line small{opacity:.7;font-size:.75rem}
+.conjugation-example mark{background:none;font-weight:700;border-bottom:2px solid;padding:0 1px;color:inherit}
+.conjugation-case-akk .conjugation-example mark{color:#245fa7}.conjugation-case-dat .conjugation-example mark{color:#b82e4c}.conjugation-case-both .conjugation-example mark:first-of-type{color:#b82e4c}.conjugation-case-both .conjugation-example mark:last-of-type{color:#245fa7}.conjugation-case-refl .conjugation-example mark{color:#28634f}
+.conjugation-legend{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 14px;font-size:.8rem;opacity:.9}
+.conjugation-band-select{display:inline-flex;gap:6px;align-items:center;font-size:.85rem}
+.conjugation-band-select select{font:inherit;font-size:16px;padding:5px 8px;border-radius:9px;border:1px solid #c9d2c8;background:transparent;color:inherit}
+.conjugation-check{font:inherit;font-size:.85rem;border:1px solid #2f5d4e;color:#2f5d4e;background:none;border-radius:999px;padding:5px 12px;justify-self:start;cursor:pointer;margin-top:6px}
+.conjugation-card{display:grid;align-content:start}
+.conjugation-list-forms{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:2px 16px}
+@media (max-width:480px){.conjugation-grid{grid-template-columns:minmax(0,1fr)}.conjugation-list-forms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.conjugation-sheet .conjugation-form button,.conjugation-sheet .conjugation-line button{width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border-radius:999px;flex:none}
+.conjugation-sheet .conjugation-form button svg,.conjugation-sheet .conjugation-line button svg{width:15px;height:15px}
+.conjugation-sheet header button{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:999px}
+.conjugation-form>span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.conjugation-forms{gap:4px 8px}

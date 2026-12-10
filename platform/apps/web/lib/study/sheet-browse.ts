@@ -4,7 +4,7 @@ import {normalizeSheetSource} from "./sheet-source";
 import {normalizeGroupOrder,type SheetGrouping} from "./sheet-grouping";
 import {normalizeSheetSort,normalizeSheetSortDirection,type SheetSort,type SheetSortDirection} from "./sheet-sorting";
 import {normalizeTopicLessons} from "./topic-lessons";
-export type SheetBrowse={query:string;category:string;saved:boolean;page:number;view?:"illustrated"|"plurals";gender?:boolean;subjects?:boolean;lessons?:boolean;groupOrder?:SheetGrouping[];sort?:SheetSort;direction?:SheetSortDirection;tags?:StudyConcept[];lessonFilter?:number[];sourceFilter?:StudySource};
+export type SheetBrowse={query:string;category:string;saved:boolean;page:number;view?:"illustrated"|"plurals"|"conjugation";gender?:boolean;subjects?:boolean;lessons?:boolean;groupOrder?:SheetGrouping[];sort?:SheetSort;direction?:SheetSortDirection;tags?:StudyConcept[];lessonFilter?:number[];sourceFilter?:StudySource};
 export const initialSheetBrowse:SheetBrowse={query:"",category:"all",saved:false,page:1};
 const STUDY_CONCEPT_IDS=new Set<string>(studyConcepts.map(subject=>subject.id));
 /** An explicit empty list means all tags; invalid lists never become partial filters. */
@@ -28,7 +28,7 @@ export function readSheetBrowse(params:URLSearchParams):SheetBrowse{
   const rawTags=params.get("tags");
   const tags=rawTags===null?undefined:normalizeSheetTags(rawTags===""?[]:rawTags.split(","));
   const lessonFilter=normalizeTopicLessons(params.get("lesson"));
-  return {query:(params.get("q")??"").slice(0,120),category:(params.get("category")??"all").slice(0,80),saved:params.get("saved")==="1",page:Number.isInteger(page)&&page>0&&page<=500?page:1,...(view==="plurals"||view==="illustrated"?{view}:{}),...(gender==="0"||gender==="1"?{gender:gender==="1"}:{}),...(subjects==="0"||subjects==="1"?{subjects:subjects==="1"}:{}),...(lessons==="0"||lessons==="1"?{lessons:lessons==="1"}:{}),...(groupOrder?{groupOrder}:{}),...(sort?{sort}:{}),...(direction?{direction}:{}),...(tags!==undefined?{tags}:{}),...(lessonFilter?{lessonFilter}:{}),...(sourceFilter?{sourceFilter}:{})};
+  return {query:(params.get("q")??"").slice(0,120),category:(params.get("category")??"all").slice(0,80),saved:params.get("saved")==="1",page:Number.isInteger(page)&&page>0&&page<=500?page:1,...(view==="plurals"||view==="illustrated"||view==="conjugation"?{view}:{}),...(gender==="0"||gender==="1"?{gender:gender==="1"}:{}),...(subjects==="0"||subjects==="1"?{subjects:subjects==="1"}:{}),...(lessons==="0"||lessons==="1"?{lessons:lessons==="1"}:{}),...(groupOrder?{groupOrder}:{}),...(sort?{sort}:{}),...(direction?{direction}:{}),...(tags!==undefined?{tags}:{}),...(lessonFilter?{lessonFilter}:{}),...(sourceFilter?{sourceFilter}:{})};
 }
 export function sheetBrowseQuery(browse:SheetBrowse){
   const params=new URLSearchParams();

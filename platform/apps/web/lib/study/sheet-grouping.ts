@@ -16,7 +16,7 @@ export function normalizeGroupOrder(value:unknown):SheetGrouping[]|undefined{
   return new Set(value).size===DEFAULT_GROUP_ORDER.length?[...value]:undefined;
 }
 
-export function getActiveGroupOrder(browse:{lessons?:boolean;subjects?:boolean;gender?:boolean;view?:"illustrated"|"plurals";groupOrder?:readonly SheetGrouping[]}):SheetGrouping[]{
+export function getActiveGroupOrder(browse:{lessons?:boolean;subjects?:boolean;gender?:boolean;view?:"illustrated"|"plurals"|"conjugation";groupOrder?:readonly SheetGrouping[]}):SheetGrouping[]{
   const order=normalizeGroupOrder(browse.groupOrder)??DEFAULT_GROUP_ORDER;
   return order.filter(group=>group==="lesson"?browse.lessons===true:group==="subject"?browse.subjects===true:group==="gender"?browse.gender!==false:browse.view==="plurals");
 }

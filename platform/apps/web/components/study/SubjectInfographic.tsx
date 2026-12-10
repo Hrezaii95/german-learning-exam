@@ -23,6 +23,8 @@ import {sheetDestinations} from "@/lib/study/sheet-navigation";
 import {VOCABULARY_SHEET_PATH} from "@/lib/study/sheet-routes";
 import {WordDropdown} from "./WordDropdown";
 import {VocabularyEntry} from "./VocabularyEntry";
+import {ConjugationSheet} from "./ConjugationSheet";
+import type {Conjugation} from "@/lib/study/conjugations";
 
 const articles:Record<string,string>={male:"der",female:"die",neuter:"das",plural:"die"};
 
@@ -30,7 +32,7 @@ function searchKey(text:string){
   return text.toLocaleLowerCase("de").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").trim();
 }
 
-export function SubjectInfographic({sheet,allNouns=false,allItems}:{sheet:SubjectSheet;allNouns?:boolean;allItems?:SubjectVocabularyItem[]}){
+export function SubjectInfographic({sheet,allNouns=false,allItems,conjugations}:{sheet:SubjectSheet;allNouns?:boolean;allItems?:SubjectVocabularyItem[];conjugations?:Record<string,Conjugation>}){
   const {scope,setScope,ready}=useStudyScope();
   const catalogue=allItems??sheet.items;
   const [browse,setBrowse]=useState<SheetBrowse>(()=>allNouns?{...initialSheetBrowse,view:"plurals"}:initialSheetBrowse);
@@ -98,6 +100,7 @@ export function SubjectInfographic({sheet,allNouns=false,allItems}:{sheet:Subjec
   const nounGroups=visibleGroups.filter(group=>group.tone!=="plain");
   const plainGroups=visibleGroups.filter(group=>group.tone==="plain");
   const pluralView=browse.view==="plurals";
+  const conjugationView=Boolean(conjugations)&&browse.view==="conjugation";
   const groupByGender=browse.gender!==false;
   const groupBySubject=browse.subjects===true;
   const groupByLesson=browse.lessons===true;
@@ -139,15 +142,15 @@ export function SubjectInfographic({sheet,allNouns=false,allItems}:{sheet:Subjec
     <p className="study-print-selection">Selection: {scopeLabel(sheetScope)} · {effectiveConcepts.length?effectiveConcepts.map(id=>studyConcepts.find(subject=>subject.id===id)?.label??id).join(", "):"All subjects"} · {sheetScope.source==="all"?"All sources":sheetScope.source==="course"?"Course material":sheetScope.source==="teacher-extra"?"Teacher extras":"Additional study aids"}{browse.query?` · Search: ${browse.query}`:""}{browse.category!=="all"?` · Group: ${browse.category}`:""}</p>
     {groups.length>1&&<div className="subject-group-filters subject-print-hide" role="group" aria-label="Vocabulary groups"><button type="button" aria-pressed={browse.category==="all"} onClick={()=>changeBrowse({...browse,category:"all",page:1})}>All groups <span>{scoped.length}</span></button>{groups.map(group=><button type="button" key={group.id} className={`subject-tone-${group.tone}`} aria-pressed={browse.category===group.id} onClick={()=>changeBrowse({...browse,category:group.id,page:1})}>{group.label} <span>{group.items.length}</span></button>)}</div>}
     <div id="subject-overview"><OverviewPanel title={layoutTitle}>
-      <SubjectGroupingControls browse={browse} onChange={changeGrouping}/>
+      <SubjectGroupingControls browse={browse} onChange={changeGrouping} conjugation={Boolean(conjugations)}/>
       <SubjectSortingControls browse={browse} onChange={changeGrouping}/>
       <SubjectSheetFilters items={catalogue} scope={sheetScope} onChange={setSheetScope} onReset={resetFilters} hasLocalFilters={Boolean(browse.query||browse.category!=="all"||browse.lessonFilter||browse.sourceFilter)}/>
       <div className="subject-overview-meta"><p role="status">{visible.length} {visible.length===1?"entry":"entries"} · {families} {families===1?"word card":"word cards"}{browse.query&&<> · matching “{browse.query}”</>}</p>{nounGroups.length>0&&<span>Article colours show grammatical gender.</span>}</div>
       {visible.length>0?<>
-        {nestedGrouping?<SubjectGroupedVocabulary items={orderedItems} order={groupOrder} scope={sheetScope} subject={sheet.id} sortItems={sortItems} renderEntry={renderEntry}/>:pluralView?<SubjectPluralGrid groupByGender={groupByGender} items={orderedItems} subject={sheet.id} currentId={current?.id??""} openEntry={openEntry} onChoose={choose} onClose={closeDropdown} renderDropdown={renderDropdown} triggerRef={triggerRef} entryRef={(id,node)=>{if(node)entries.current.set(id,node);else entries.current.delete(id);}}/>:groupByGender?(nounGroups.length>0&&<div className="subject-vocabulary-lanes" style={{"--subject-lanes":Math.min(4,nounGroups.length)} as CSSProperties} aria-label="Nouns grouped by article">{nounGroups.map(renderGroup)}</div>):<div className="subject-vocabulary-flat" aria-label="Illustrated vocabulary">{orderedItems.map(renderEntry)}</div>}
-        {pluralView&&!nounGroups.length&&<p className="subject-plural-other-subject"><Link href={`${VOCABULARY_SHEET_PATH}?tags=`}>Open the full vocabulary cheat sheet <Icon name="arrow"/></Link></p>}
-        {!nestedGrouping&&(pluralView||groupByGender)&&plainGroups.length>0&&<div className="subject-plain-groups" aria-label="Vocabulary grouped by word type">{plainGroups.map(renderGroup)}</div>}
-        {nounGroups.length>0&&<p className="subject-gender-key"><b className="subject-tone-male" lang="de">der</b> masculine <b className="subject-tone-female" lang="de">die</b> feminine <b className="subject-tone-neuter" lang="de">das</b> neuter <b className="subject-tone-plural" lang="de">die</b> plural<span>Learn each noun with its own plural.</span></p>}
+        {conjugationView&&conjugations?<ConjugationSheet items={orderedItems} conjugations={conjugations}/>:nestedGrouping?<SubjectGroupedVocabulary items={orderedItems} order={groupOrder} scope={sheetScope} subject={sheet.id} sortItems={sortItems} renderEntry={renderEntry}/>:pluralView?<SubjectPluralGrid groupByGender={groupByGender} items={orderedItems} subject={sheet.id} currentId={current?.id??""} openEntry={openEntry} onChoose={choose} onClose={closeDropdown} renderDropdown={renderDropdown} triggerRef={triggerRef} entryRef={(id,node)=>{if(node)entries.current.set(id,node);else entries.current.delete(id);}}/>:groupByGender?(nounGroups.length>0&&<div className="subject-vocabulary-lanes" style={{"--subject-lanes":Math.min(4,nounGroups.length)} as CSSProperties} aria-label="Nouns grouped by article">{nounGroups.map(renderGroup)}</div>):<div className="subject-vocabulary-flat" aria-label="Illustrated vocabulary">{orderedItems.map(renderEntry)}</div>}
+        {!conjugationView&&pluralView&&!nounGroups.length&&<p className="subject-plural-other-subject"><Link href={`${VOCABULARY_SHEET_PATH}?tags=`}>Open the full vocabulary cheat sheet <Icon name="arrow"/></Link></p>}
+        {!conjugationView&&!nestedGrouping&&(pluralView||groupByGender)&&plainGroups.length>0&&<div className="subject-plain-groups" aria-label="Vocabulary grouped by word type">{plainGroups.map(renderGroup)}</div>}
+        {!conjugationView&&nounGroups.length>0&&<p className="subject-gender-key"><b className="subject-tone-male" lang="de">der</b> masculine <b className="subject-tone-female" lang="de">die</b> feminine <b className="subject-tone-neuter" lang="de">das</b> neuter <b className="subject-tone-plural" lang="de">die</b> plural<span>Learn each noun with its own plural.</span></p>}
       </>:<div className="subject-empty"><SubjectIcon subject={sheet.id}/><h3>No matching vocabulary</h3><p>{!scoped.length?`Your study selection (${scopeLabel(scope)}) does not include entries in this subject.`:"No entries match this search and group within your study selection."}</p><div>{(browse.query||browse.category!=="all")&&<button type="button" className="study-secondary" onClick={()=>changeBrowse({...browse,query:"",category:"all",saved:false,page:1})}>Clear search & group</button>}<button type="button" className="study-secondary" onClick={resetFilters}>Reset study selection</button></div></div>}
     </OverviewPanel></div>
     {sheet.relatedHref&&<aside className="subject-related subject-print-hide"><div><p className="study-eyebrow">Put the words to work</p><h2>Explore the patterns.</h2><p>Open the related reference for diagrams, examples and practice.</p></div><Link href={sheet.relatedHref} className="study-secondary">Open related reference <Icon name="arrow"/></Link></aside>}
