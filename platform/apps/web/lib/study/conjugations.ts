@@ -1,4 +1,18 @@
-export type Conjugation={verb:string;meaning:string;forms:string[];tip:string};
+export type VerbCase="akk"|"dat"|"both"|"refl"|"nom"|"none";
+export type VerbGrammar={case:VerbCase;aux:"haben"|"sein";participle:string;example:string;exampleEn:string};
+export type Conjugation={verb:string;meaning:string;forms:string[];tip:string;audio?:(string|null)[];grammar?:VerbGrammar};
+export const verbCases:{id:VerbCase;label:string;rule:string}[]=[
+  {id:"akk",label:"+ Akk",rule:"Accusative object: wen? was? den / einen / mich."},
+  {id:"dat",label:"+ Dat",rule:"Dative object: wem? dem / mir / dir."},
+  {id:"both",label:"Dat + Akk",rule:"Person in dative, thing in accusative."},
+  {id:"refl",label:"Reflexive",rule:"Needs sich: ich freue mich."},
+  {id:"nom",label:"Naming",rule:"sein and heißen link to a name or role."},
+  {id:"none",label:"No object",rule:"Says where, how or when, without an object."},
+];
+export const perfektHelpers:{id:"haben"|"sein";label:string;rule:string}[]=[
+  {id:"haben",label:"Perfekt with hat",rule:"Most verbs: hat + Partizip II."},
+  {id:"sein",label:"Perfekt with ist",rule:"Movement from A to B, change of state, plus sein and bleiben."},
+];
 export type ConjugationPattern="regular"|"extra-e"|"t-only"|"vowel"|"separable"|"irregular";
 
 export const conjugationPersons=["ich","du","er/sie/es","wir","ihr","sie/Sie"];
