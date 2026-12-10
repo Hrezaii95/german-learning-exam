@@ -2367,3 +2367,20 @@
 .conjugation-card td{padding:1px 0;white-space:nowrap;hyphens:none}
 .conjugation-card td b{color:#b4472e}
 @media (max-width:480px){.conjugation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.conjugation-card th{padding-right:4px}}
+.conjugation-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.conjugation-toolbar [role=group]{display:inline-flex;border:1px solid #c9d2c8;border-radius:999px;overflow:hidden}
+.conjugation-toolbar button{font:inherit;font-size:.85rem;padding:7px 12px;border:0;background:transparent;color:inherit;cursor:pointer}
+.conjugation-toolbar [role=group] button[aria-pressed=true]{background:#2f5d4e;color:#fff}
+.conjugation-reveal-all{border:1px solid #c9d2c8!important;border-radius:999px}
+.conjugation-list{list-style:none;margin:0;padding:0;border-top:1px solid #d9dfd7}
+.conjugation-list li{padding:8px 2px;border-bottom:1px solid #d9dfd7}
+.conjugation-list-head{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.conjugation-list-head span{font-size:.82rem;opacity:.8}
+.conjugation-list-head small{margin-left:auto;font-size:.7rem;opacity:.65}
+.conjugation-list-forms{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 0;font-size:.9rem}
+.conjugation-list-forms span{white-space:nowrap}
+.conjugation-list-forms i{font-style:normal;opacity:.6;font-size:.8rem}
+.conjugation-card-quiz{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.conjugation-card-quiz[aria-pressed=false]{background:#f4f1e8}
+.conjugation-blank{display:inline-block;min-width:4.5em;border-bottom:2px dotted #9aa59c;color:#9aa59c;text-align:center}
+.conjugation-list-forms b,.conjugation-card td b{color:#b4472e}

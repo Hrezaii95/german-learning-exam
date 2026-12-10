@@ -7,7 +7,8 @@ import type {SheetBrowse} from "@/lib/study/sheet-browse";
 const labels:Record<SheetGrouping,string>={lesson:"Lesson",subject:"Subject tags",gender:"Gender",plural:"Plural pattern"};
 const switches:Record<SheetGrouping,string>={lesson:"Group by lesson",subject:"Group by subject tags",gender:"Group by gender",plural:"Group by plural pattern"};
 
-export function SubjectGroupingControls({browse,onChange}:{browse:SheetBrowse;onChange:(browse:SheetBrowse)=>void}){
+export function SubjectGroupingControls({browse,onChange,conjugation=false}:{browse:SheetBrowse;onChange:(browse:SheetBrowse)=>void;conjugation?:boolean}){
+  const conjugationOn=conjugation&&browse.view==="conjugation";
   const order=browse.groupOrder??DEFAULT_GROUP_ORDER;
   const active=getActiveGroupOrder(browse);
   const enabled=(dimension:SheetGrouping)=>active.includes(dimension);
@@ -29,6 +30,7 @@ export function SubjectGroupingControls({browse,onChange}:{browse:SheetBrowse;on
   return <div className="subject-grouping-controls subject-print-hide">
     <div className="subject-grouping-switches" role="group" aria-label="Infographic grouping">
       {DEFAULT_GROUP_ORDER.map(dimension=><button key={dimension} type="button" role="switch" className="subject-grouping-switch" aria-label={switches[dimension]} aria-checked={enabled(dimension)} onClick={()=>toggle(dimension)}><span className="subject-switch-track" aria-hidden="true"/><strong>{switches[dimension]}</strong><small>{enabled(dimension)?"On":"Off"}</small></button>)}
+      {conjugation&&<button type="button" role="switch" className="subject-grouping-switch" aria-label="Group by conjugation pattern" aria-checked={conjugationOn} onClick={()=>onChange({...browse,view:conjugationOn?"illustrated":"conjugation"})}><span className="subject-switch-track" aria-hidden="true"/><strong>Group by conjugation pattern</strong><small>{conjugationOn?"On":"Off"}</small></button>}
       <p>Icons, meanings and article colours stay visible in every layout.</p>
     </div>
     <div className="subject-grouping-priority" role="group" aria-label="Grouping priority">
